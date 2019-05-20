@@ -28,4 +28,6 @@ https://www.cnblogs.com/wajika/p/6573014.html
 
 https://blog.csdn.net/sunxiaopengsun/article/details/73130695
 
+总结：在write-write-read，且长连接的情况下，tcp的nagle算法会生效。我在实现http回复的过程中，正好是先write header line，然后再write body，引起tcp nagle算法延时40ms。设置tcp选项，禁用nagle就没有这个问题了。
+
 
