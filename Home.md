@@ -23,6 +23,7 @@ muduo的线程还是有点复杂，在连接建立后，在主线程中开始让
 排除了这个因素，我又以为是在长连接时发送文件出了什么问题，毕竟第一次用的sendfile，心里没谱啊。然后把发送文件改成改成发送固定的字符串，发现还是有这个问题。最后脑子里突然灵光一现，是不是tcp delay延时的问题。把tcp选项加上no delay果然好了，在网上搜索类似的文章，发现早有人遇到过这个问题，大名鼎鼎的nginx还专门有这个配置选项。
 
 下面的文章就是对这个问题的探讨：
+
 https://www.cnblogs.com/wajika/p/6573014.html
 
 https://blog.csdn.net/sunxiaopengsun/article/details/73130695
